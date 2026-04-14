@@ -1,0 +1,75 @@
+{
+  "competitors": {
+    "小鹏P7+": {
+      "direct": [
+        {"name": "特斯拉Model 3", "strengths": ["品牌力强", "智能化领先"], "weaknesses": ["内饰简单", "价格较高"]},
+        {"name": "小米SU7", "strengths": ["生态整合", "性价比"], "weaknesses": ["产能爬坡", "品牌沉淀不足"]},
+        {"name": "极氪007", "strengths": ["操控性能", "底盘质感"], "weaknesses": ["智能化一般", "保值率"]},
+        {"name": "比亚迪汉EV", "strengths": ["性价比", "渠道覆盖"], "weaknesses": ["智能驾驶", "品牌调性"]},
+        {"name": "蔚来ET5", "strengths": ["换电体系", "服务体验"], "weaknesses": ["价格较高", "续航焦虑"]}
+      ],
+      "tracking_metrics": ["月度销量", "终端成交价", "提车周期", "配置变动"]
+    },
+    "小鹏G7": {
+      "direct": [
+        {"name": "特斯拉Model Y", "strengths": ["品牌力", "保值率"], "weaknesses": ["内饰品质", "价格坚挺"]},
+        {"name": "极氪7X", "strengths": ["空间尺寸", "性价比"], "weaknesses": ["智能化", "品牌认知度"]},
+        {"name": "蔚来ES6", "strengths": ["换电体系", "豪华感"], "weaknesses": ["价格高", "续航"]}
+      ],
+      "tracking_metrics": ["月度销量", "终端成交价", "提车周期", "配置变动"]
+    },
+    "小鹏G6": {
+      "direct": [
+        {"name": "特斯拉Model Y", "strengths": ["品牌力"], "weaknesses": ["价格"]}
+      ],
+      "tracking_metrics": ["月度销量", "终端成交价"]
+    },
+    "小鹏G9": {
+      "direct": [
+        {"name": "理想L7", "strengths": ["增程无焦虑", "家用定位"], "weaknesses": ["纯电续航", "操控一般"]},
+        {"name": "问界M7", "strengths": ["华为智驾", "品牌热度"], "weaknesses": ["底盘素质", "纯电续航短"]},
+        {"name": "蔚来ES8", "strengths": ["豪华感", "换电"], "weaknesses": ["价格贵", "续航焦虑"]},
+        {"name": "智己LS6", "strengths": ["性价比", "半幅方向盘"], "weaknesses": ["品牌认知", "售后网络"]}
+      ],
+      "tracking_metrics": ["月度销量", "终端成交价", "促销政策", "配置调整"]
+    },
+    "小鹏X9": {
+      "direct": [
+        {"name": "理想MEGA", "strengths": ["品牌影响力", "家庭定位"], "weaknesses": ["价格高", "外观争议"]},
+        {"name": "腾势D9", "strengths": ["DM-i无焦虑", "商务属性"], "weaknesses": ["纯电续航", "智能化"]},
+        {"name": "极氪009", "strengths": ["豪华感", "操控"], "weaknesses": ["价格", "能耗"]}
+      ],
+      "tracking_metrics": ["月度销量", "终端成交价", "商务/家用占比"]
+    },
+    "小鹏MONA M03": {
+      "direct": [
+        {"name": "比亚迪秦PLUS EV", "strengths": ["性价比", "渠道"], "weaknesses": ["智能化", "品牌调性"]},
+        {"name": "埃安S", "strengths": ["价格", "空间"], "weaknesses": ["智能化", "品牌升级"]},
+        {"name": "大众ID.3", "strengths": ["品牌", "底盘"], "weaknesses": ["智能化", "续航"]}
+      ],
+      "tracking_metrics": ["月度销量", "终端成交价", "B端/C端占比"]
+    }
+  },
+  "indicators": {
+    "monthly_sales": {
+      "source": "乘联会/中汽协",
+      "update_frequency": "月度",
+      "priority": "高"
+    },
+    "weekly_insurance": {
+      "source": "交强险上险量",
+      "update_frequency": "周度",
+      "priority": "高"
+    },
+    "price_change": {
+      "source": "终端调研",
+      "update_frequency": "实时",
+      "priority": "中"
+    },
+    "config_update": {
+      "source": "官方公告/工信部",
+      "update_frequency": "不定期",
+      "priority": "中"
+    }
+  }
+}

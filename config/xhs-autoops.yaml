@@ -1,0 +1,332 @@
+# 小红书自动化运营系统配置
+# XHS-AutoOps System Configuration
+# Version: 1.0
+
+system:
+  name: "小红书自动化运营系统"
+  codename: "XHS-AutoOps"
+  version: "1.0.0"
+  description: "智能内容生成、自动发布、实时监控、互动管理一体化平台"
+
+# ============================================
+# 核心模块配置
+# ============================================
+
+modules:
+  content_generator:
+    name: "内容生成模块"
+    enabled: true
+    workflow:
+      - stage: hot_analysis
+        name: "热点分析"
+        enabled: true
+        schedule: "0 */6 * * *"  # 每6小时执行
+        tasks:
+          - crawl_hot_list: "抓取小红书热搜"
+          - analyze_competitor: "分析竞品爆款"
+          - extract_tags: "提取高互动标签"
+      
+      - stage: content_planning
+        name: "内容策划"
+        enabled: true
+        ai_model: "deepseek-chat"
+        outputs:
+          - title_options: 5  # 生成5个标题选项
+          - outline: "正文大纲"
+          - cover_description: "封面图描述"
+      
+      - stage: asset_generation
+        name: "素材生成"
+        enabled: true
+        image_apis:
+          - name: "即梦"
+            enabled: true
+            # api_key: 待配置 (明天提供)
+          - name: "可灵"
+            enabled: true
+            # api_key: 待配置 (明天提供)
+        text_generation:
+          - body_text: "正文文案"
+          - hashtag_suggestions: "标签建议"
+          - layout_advice: "排版建议"
+      
+      - stage: quality_check
+        name: "质检审核"
+        enabled: true
+        checks:
+          - sensitive_words: "敏感词检测"
+          - xhs_compliance: "小红书规范检查"
+          - preview: "预览模拟"
+      
+      - stage: publish_execution
+        name: "发布执行"
+        enabled: true
+        queue: "redis"
+        retry: 3
+
+  strategy_engine:
+    name: "发文策略引擎"
+    enabled: true
+    
+    time_optimization:
+      algorithm: "weighted_score"
+      time_slots:
+        morning_rush: { start: "07:30", end: "09:00", score: 0.75 }
+        lunch_break: { start: "11:30", end: "13:30", score: 0.85 }
+        afternoon_tea: { start: "15:00", end: "17:00", score: 0.70 }
+        evening_prime: { start: "19:00", end: "22:00", score: 0.95 }
+        late_night: { start: "22:00", end: "00:00", score: 0.60 }
+    
+    hashtag_strategy:
+      big_tags: { count: 2, min_mentions: 1000000 }      # 大流量标签
+      medium_tags: { count: 3, range: [100000, 1000000] } # 中流量标签
+      small_tags: { count: 4, max_mentions: 100000 }     # 长尾标签
+      branded_tag: { count: 1 }                          # 品牌标签
+    
+    frequency_strategy:
+      new_account: { min: 1, max: 2, interval_hours: 8 }
+      growing: { min: 2, max: 3, interval_hours: 6 }
+      mature: { min: 1, max: 1, interval_hours: 24 }
+      viral_pause: { min: 0, max: 0, interval_hours: 48 }
+
+  monitor:
+    name: "监控模块"
+    enabled: true
+    
+    schedules:
+      post_monitor: { interval: "15m", tasks: ["data_update", "engagement_metrics"] }
+      trend_monitor: { interval: "1h", tasks: ["hot_list", "competitor_watch"] }
+      alert_monitor: { interval: "5m", tasks: ["anomaly_detection", "negative_alert"] }
+    
+    metrics:
+      - likes: "点赞数"
+      - collects: "收藏数"
+      - comments: "评论数"
+      - shares: "转发数"
+      - follower_change: "粉丝变化"
+      - engagement_rate: "互动率"
+    
+    alerts:
+      viral_threshold: 1000  # 1小时内互动>1000视为爆款
+      negative_threshold: 0.3  # 负面评论比例阈值
+      response_timeout: 30   # 人工响应超时(分钟)
+
+  interaction:
+    name: "互动管理模块"
+    enabled: true
+    
+    comment_classifier:
+      categories:
+        - positive: ["好看", "喜欢", "种草", "爱了", "求链接"]
+        - question: ["多少钱", "在哪买", "什么牌子", "怎么做的"]
+        - negative: ["不好看", "失望", "避雷", "差评"]
+        - spam: ["互粉", "关注", "广告"]
+        - viral: ["火", "爆款", "上热门"]
+      
+      ai_analysis:
+        intent_recognition: true
+        sentiment_analysis: true
+        urgency_score: true
+    
+    response_strategy:
+      auto_reply:
+        enabled: true
+        confidence_threshold: 0.85
+        templates:
+          positive: "谢谢喜欢！💕 有问题的宝子可以私信我～"
+          question_price: "私信发你链接哦，有优惠～"
+          question_how: "教程在置顶笔记，可以去看看👆"
+      
+      assisted_reply:
+        enabled: true
+        confidence_range: [0.6, 0.85]
+        ai_suggestions: 3
+        one_click_send: true
+      
+      manual_reply:
+        enabled: true
+        confidence_threshold: 0.6
+        priority: "high"
+        notification: ["feishu", "wechat"]
+        response_timeout: 30
+    
+    batch_interaction:
+      welcome_new_followers: { enabled: true, within_hours: 24 }
+      thank_quality_commenters: { enabled: true }
+      cooperation_invitation: { enabled: true, filter_criteria: "engagement>100" }
+
+# ============================================
+# 小红书账号配置 (明天提供)
+# ============================================
+
+xhs_accounts:
+  account_1:
+    name: "主账号"
+    # app_id: 待配置
+    # app_secret: 待配置
+    # access_token: 待配置
+    niche: "AI工具"  # 账号定位
+    target_audience:
+      age_range: "18-35"
+      gender: "female"
+      interests: ["科技", "效率工具", "AI", "职场"]
+    strategy_level: "growing"  # new/growing/mature
+
+# ============================================
+# 内容模板库
+# ============================================
+
+content_templates:
+  
+  ai_tool_review:
+    name: "AI工具测评"
+    category: "测评"
+    structure:
+      opening: "痛点引入 + 钩子"
+      sections:
+        - "产品介绍"
+        - "核心功能"
+        - "使用体验"
+        - "优缺点对比"
+        - "适合人群"
+      cta: "互动引导 + 关注"
+    cover_template:
+      layout: "对比图"
+      text_overlay: "{tool_name} vs {competitor}"
+      color_scheme: "科技蓝"
+    hashtag_strategy: "ai_tools"
+  
+  tutorial:
+    name: "教程攻略"
+    category: "教程"
+    structure:
+      opening: "问题引入"
+      sections:
+        - "步骤1：准备工作"
+        - "步骤2：具体操作"
+        - "步骤3：注意事项"
+        - "效果展示"
+      cta: "收藏备用"
+    cover_template:
+      layout: "步骤图"
+      text_overlay: "3步学会{skill}"
+      color_scheme: "暖色系"
+    hashtag_strategy: "tutorial"
+  
+  lifestyle:
+    name: "生活记录"
+    category: "生活"
+    structure:
+      opening: "场景描述"
+      sections:
+        - "故事展开"
+        - "感悟分享"
+        - "好物推荐"
+      cta: "共鸣互动"
+    cover_template:
+      layout: "氛围图"
+      text_overlay: "{emoji} {mood}"
+      color_scheme: "ins风"
+    hashtag_strategy: "lifestyle"
+
+# ============================================
+# 发布计划示例
+# ============================================
+
+publishing_plan:
+  weekly_schedule:
+    monday:
+      - time: "12:00"
+        type: "教程"
+        topic: "AI工具使用技巧"
+      - time: "19:30"
+        type: "测评"
+        topic: "热门AI工具对比"
+    
+    wednesday:
+      - time: "12:00"
+        type: "生活"
+        topic: "AI改变生活"
+    
+    friday:
+      - time: "19:00"
+        type: "测评"
+        topic: "周末工具推荐"
+    
+    sunday:
+      - time: "15:00"
+        type: "教程"
+        topic: "下周效率提升"
+
+# ============================================
+# 数据存储配置
+# ============================================
+
+database:
+  primary: "postgresql"
+  cache: "redis"
+  storage: "minio"
+  search: "elasticsearch"
+
+# ============================================
+# 通知配置
+# ============================================
+
+notifications:
+  channels:
+    feishu:
+      enabled: true
+      webhook_url: "待配置"
+    wechat:
+      enabled: true
+      webhook_url: "待配置"
+    email:
+      enabled: false
+      smtp_config: {}
+  
+  alerts:
+    - name: "爆款预警"
+      condition: "engagement_1h > 1000"
+      channels: ["feishu"]
+      priority: "high"
+    
+    - name: "负面评论"
+      condition: "negative_ratio > 0.3"
+      channels: ["feishu", "wechat"]
+      priority: "urgent"
+    
+    - name: "发布失败"
+      condition: "publish_status == failed"
+      channels: ["feishu"]
+      priority: "high"
+
+# ============================================
+# API配置 (明天提供)
+# ============================================
+
+apis:
+  xiaohongshu:
+    base_url: "https://open.xiaohongshu.com"
+    # app_id: 待配置
+    # app_secret: 待配置
+    # access_token: 待配置
+  
+  jimeng:
+    name: "即梦"
+    # api_key: 待配置
+    # api_endpoint: 待配置
+  
+  keling:
+    name: "可灵"
+    # api_key: 待配置
+    # api_endpoint: 待配置
+  
+  deepseek:
+    name: "DeepSeek"
+    # api_key: 待配置
+    model: "deepseek-chat"
+  
+  claude:
+    name: "Claude"
+    # api_key: 待配置
+    model: "claude-3-5-sonnet"

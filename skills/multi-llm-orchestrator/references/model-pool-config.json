@@ -1,0 +1,48 @@
+{
+  "model_pool": {
+    "round_one": [
+      {
+        "agent_id": "planner",
+        "role": "系统规划者",
+        "model": "kimi-for-coding/kimi-for-coding",
+        "temperature": 0.3,
+        "weight": 1.0,
+        "enabled": true
+      },
+      {
+        "agent_id": "expert",
+        "role": "领域专家",
+        "model": "zai/glm-4.7-flash",
+        "temperature": 0.5,
+        "weight": 1.0,
+        "enabled": true
+      },
+      {
+        "agent_id": "evaluator",
+        "role": "批判评估者",
+        "model": "kimi-for-coding/kimi-for-coding",
+        "temperature": 0.4,
+        "weight": 1.0,
+        "enabled": true
+      }
+    ]
+  },
+  "card_generation": {
+    "consensus_threshold": 0.67,
+    "max_consensus_display": 5,
+    "max_divergence_display": 4,
+    "table_dimensions": [
+      "核心方向",
+      "启动方式",
+      "3个月里程碑",
+      "最大风险"
+    ],
+    "cell_max_chars": 15
+  },
+  "workflow": {
+    "force_two_rounds": false,
+    "auto_proceed_final": false,
+    "max_rounds": 2,
+    "pause_for_feedback": true
+  }
+}

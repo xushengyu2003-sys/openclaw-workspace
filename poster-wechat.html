@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>朋友圈海报 - 玄武模数师学院</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .poster {
+            width: 1080px;
+            height: 1920px;
+            background: linear-gradient(180deg, #0d1b2a 0%, #1b263b 50%, #415a77 100%);
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+        }
+
+        /* 顶部光效 */
+        .top-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 400px;
+            background: linear-gradient(180deg,
+                rgba(255, 107, 53, 0.5) 0%,
+                rgba(255, 193, 7, 0.3) 50%,
+                transparent 100%);
+        }
+
+        /* Logo */
+        .logo {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff6b35, #ffc107);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* 标题 */
+        .title {
+            position: absolute;
+            top: 200px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            width: 100%;
+        }
+
+        .title-tag {
+            display: inline-block;
+            background: rgba(255, 107, 53, 0.3);
+            border: 2px solid #ff6b35;
+            padding: 10px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .main-title {
+            font-size: 90px;
+            font-weight: 900;
+            color: #fff;
+            text-shadow:
+                0 0 30px rgba(255, 107, 53, 0.5),
+                0 10px 20px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+
+        .highlight {
+            color: #ffc107;
+        }
+
+        /* 标签 */
+        .tags {
+            position: absolute;
+            top: 450px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        /* 价格区 */
+        .price-box {
+            position: absolute;
+            top: 600px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            text-align: center;
+        }
+
+        .price-label {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 120px;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .price-suffix {
+            font-size: 40px;
+            vertical-align: super;
+        }
+
+        .price-original {
+            text-decoration: line-through;
+            font-size: 35px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-left: 20px;
+        }
+
+        /* 时间 */
+        .time-box {
+            position: absolute;
+            top: 800px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 107, 53, 0.2);
+            border: 2px solid #ff6b35;
+            padding: 25px 50px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .time-label {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+        }
+
+        .time-value {
+            font-size: 50px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* 优势列表 */
+        .advantages {
+            position: absolute;
+            top: 950px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+        }
+
+        .section-title {
+            font-size: 35px;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b35, #ffc107);
+            margin: 15px auto;
+        }
+
+        .adv-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .adv-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff6b35, #ffc107);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-right: 25px;
+            flex-shrink: 0;
+        }
+
+        .adv-text {
+            color: #fff;
+            font-size: 26px;
+        }
+
+        .adv-text strong {
+            color: #ffc107;
+        }
+
+        /* 底部 */
+        .footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 60px;
+            background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.8));
+        }
+
+        .cta {
+            display: block;
+            background: linear-gradient(135deg, #ffc107, #ff6b35);
+            color: #0d1b2a;
+            text-align: center;
+            padding: 30px 0;
+            border-radius: 50px;
+            font-size: 35px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-decoration: none;
+            box-shadow: 0 15px 40px rgba(255, 193, 7, 0.4);
+        }
+
+        .info {
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            font-size: 24px;
+        }
+
+        .contact {
+            margin-top: 20px;
+            color: #fff;
+            font-size: 28px;
+        }
+
+        /* 装饰 */
+        .decorative {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.1), transparent);
+        }
+
+        .decor-1 {
+            width: 400px;
+            height: 400px;
+            top: -200px;
+            right: -100px;
+        }
+
+        .decor-2 {
+            width: 300px;
+            height: 300px;
+            bottom: 100px;
+            left: -100px;
+        }
+
+        /* 二维码 */
+        .qr-code {
+            position: absolute;
+            bottom: 150px;
+            right: 60px;
+            width: 180px;
+            height: 180px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <div class="top-glow"></div>
+        <div class="decorative decor-1"></div>
+        <div class="decorative decor-2"></div>
+
+        <div class="logo">玄武模数师学院 · 官方主办</div>
+
+        <div class="title">
+            <div class="title-tag">SEEDANCE2.0实战营</div>
+            <div class="main-title">AI漫剧超级制作人</div>
+        </div>
+
+        <div class="tags">
+            <div class="tag">🔥 早鸟价3999元</div>
+            <div class="tag">💎 仅限10人</div>
+            <div class="tag">🎯 5天速成</div>
+            <div class="tag">📝 就业保障</div>
+        </div>
+
+        <div class="price-box">
+            <div class="price-label">立省1000元 | 限时优惠</div>
+            <div class="price">3999<span class="price-suffix">元</span></div>
+            <div class="price-original">原价4999元</div>
+        </div>
+
+        <div class="time-box">
+            <div class="time-label">开课时间</div>
+            <div class="time-value">3月4日</div>
+            <div class="time-value" style="font-size: 35px; margin-top: 10px; color: #ffc107;">本周六 · 南京</div>
+        </div>
+
+        <div class="advantages">
+            <div class="section-title">你将收获</div>
+
+            <div class="adv-item">
+                <div class="adv-icon">🎬</div>
+                <div class="adv-text">5天产出<span style="color: #ffc107;">2个</span>可商用成品</div>
+            </div>
+
+            <div class="adv-item">
+                <div class="adv-icon">💼</div>
+                <div class="adv-text">30+真实岗位<span style="color: #ffc107;">内推</span></div>
+            </div>
+
+            <div class="adv-item">
+                <div class="adv-icon">🤝</div>
+                <div class="adv-text">6大名企<span style="color: #ffc107;">导师团</span></div>
+            </div>
+
+            <div class="adv-item">
+                <div class="adv-icon">💰</div>
+                <div class="adv-text">学中接单<span style="color: #ffc107;">边学边赚</span></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <a href="#" class="cta">立即报名 · 抢占名额</a>
+            <div class="info">
+                <div>📍 培训地点：南京玄武区</div>
+                <div class="contact">
+                    📱 陈老师：15380449554
+                </div>
+                <div style="margin-top: 10px;">💬 微信同号</div>
+            </div>
+        </div>
+
+        <!-- 二维码区域 - 需要替换为实际二维码 -->
+        <div class="qr-code">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 100 100'%3E%3Crect x='0' y='0' width='100' height='100' fill='%23ffffff'/%3E%3Crect x='10' y='10' width='20' height='20' fill='%230d1b2a'/%3E%3Crect x='70' y='10' width='20' height='20' fill='%230d1b2a'/%3E%3Crect x='10' y='70' width='20' height='20' fill='%230d1b2a'/%3E%3Crect x='40' y='10' width='10' height='10' fill='%230d1b2a'/%3E%3Crect x='60' y='10' width='10' height='10' fill='%230d1b2a'/%3E%3Crect x='80' y='40' width='10' height='10' fill='%230d1b2a'/%3E%3Crect x='30' y='40' width='10' height='10' fill='%230d1b2a'/%3E%3Crect x='50' y='60' width='10' height='10' fill='%230d1b2a'/%3E%3Crect x='20' y='80' width='10' height='10' fill='%230d1b2a'/%3E%3Crect x='50' y='30' width='10' height='10' fill='%230d1b2a'/%3E%3Crect x='80' y='80' width='10' height='10' fill='%230d1b2a'/%3E%3Crect x='50' y='50' width='10' height='10' fill='%230d1b2a'/%3E%3Crect x='30' y='70' width='10' height='10' fill='%230d1b2a'/%3E%3Crect x='70' y='50' width='10' height='10' fill='%230d1b2a'/%3E%3Crect x='40' y='20' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='60' y='20' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='20' y='40' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='80' y='40' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='40' y='60' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='60' y='60' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='20' y='80' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='80' y='80' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='30' y='10' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='70' y='10' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='10' y='30' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='10' y='50' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='10' y='70' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='10' y='90' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='30' y='10' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='50' y='10' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='70' y='10' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='90' y='10' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='10' y='30' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='30' y='30' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='50' y='30' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='70' y='30' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='90' y='30' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='10' y='50' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='30' y='50' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='50' y='50' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='70' y='50' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='90' y='50' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='10' y='70' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='30' y='70' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='50' y='70' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='70' y='70' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='90' y='70' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='10' y='90' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='30' y='90' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='50' y='90' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='70' y='90' width='5' height='5' fill='%230d1b2a'/%3E%3Crect x='90' y='90' width='5' height='5' fill='%230d1b2a'/%3E%3C/svg%3E" alt="扫码报名" title="扫码报名">
+        </div>
+    </div>
+</body>
+</html>

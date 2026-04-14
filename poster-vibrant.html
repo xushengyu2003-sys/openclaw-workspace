@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>活力版海报 - 玄武模数师学院</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #00d4ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .poster {
+            width: 800px;
+            height: 1200px;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 25%, #FFD700 50%, #FF6B35 75%, #F7931E 100%);
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(255, 107, 53, 0.4);
+            animation: rainbow 10s linear infinite;
+        }
+
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        /* 背景粒子 */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 8s infinite;
+        }
+
+        .p1 {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.3);
+            top: 10%;
+            left: 10%;
+        }
+
+        .p2 {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            top: 60%;
+            right: 15%;
+            animation-delay: -2s;
+        }
+
+        .p3 {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.3);
+            bottom: 10%;
+            left: 20%;
+            animation-delay: -4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* 顶部标题 */
+        .header {
+            text-align: center;
+            padding: 60px 30px;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            background: white;
+            color: #FF6B35;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .title {
+            font-size: 64px;
+            font-weight: 900;
+            color: white;
+            text-shadow:
+                0 0 30px rgba(0, 0, 0, 0.3),
+                0 5px 15px rgba(0, 0, 0, 0.2);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #fff;
+            text-shadow: 0 0 20px #FFD700;
+        }
+
+        .subtitle {
+            font-size: 22px;
+            color: white;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        /* 标签 */
+        .tags {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.9);
+            color: #FF6B35;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 核心信息 */
+        .info-box {
+            margin: 0 50px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .info-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FF6B35;
+        }
+
+        /* 价格 */
+        .price-box {
+            margin: 30px 50px;
+            padding: 35px 0;
+            background: white;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .price-label {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 72px;
+            font-weight: 900;
+            color: #FF6B35;
+            text-shadow: 0 2px 10px rgba(255, 107, 53, 0.3);
+        }
+
+        .price-suffix {
+            font-size: 28px;
+            vertical-align: super;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            font-size: 22px;
+            color: #999;
+            margin-left: 10px;
+        }
+
+        /* 优势 */
+        .advantages {
+            margin: 30px 50px;
+        }
+
+        .adv-title {
+            font-size: 28px;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .adv-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .adv-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .adv-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .adv-text {
+            font-size: 18px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .adv-text strong {
+            color: #FF6B35;
+        }
+
+        /* 底部 */
+        .footer {
+            padding: 40px 50px 30px;
+            text-align: center;
+        }
+
+        .cta {
+            display: inline-block;
+            background: white;
+            color: #FF6B35;
+            padding: 20px 60px;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+            transition: transform 0.3s;
+        }
+
+        .cta:hover {
+            transform: scale(1.05);
+        }
+
+        .info {
+            margin-top: 25px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .contact {
+            margin-top: 15px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* 装饰 */
+        .star {
+            position: absolute;
+            font-size: 30px;
+            color: white;
+            animation: twinkle 2s infinite;
+        }
+
+        .star-1 { top: 30px; left: 30px; animation-delay: 0s; }
+        .star-2 { top: 50px; right: 40px; animation-delay: 0.5s; }
+        .star-3 { bottom: 100px; left: 30px; animation-delay: 1s; }
+        .star-4 { bottom: 120px; right: 50px; animation-delay: 1.5s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <div class="particle p1"></div>
+        <div class="particle p2"></div>
+        <div class="particle p3"></div>
+        <div class="star star-1">✦</div>
+        <div class="star star-2">✦</div>
+        <div class="star star-3">✦</div>
+        <div class="star star-4">✦</div>
+
+        <div class="header">
+            <div class="badge">🔥 活力招募中</div>
+            <div class="title">AI漫剧超级制作人<br><span class="highlight">实战营</span></div>
+            <div class="subtitle">SEEDANCE2.0 · 5天速成 · 实战变现</div>
+            <div class="tags">
+                <div class="tag">立省1000元</div>
+                <div class="tag">仅限10人</div>
+                <div class="tag">5天速成</div>
+                <div class="tag">就业保障</div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <div class="info-row">
+                <div class="info-item">
+                    <div class="info-label">开课时间</div>
+                    <div class="info-value">3月4日</div>
+                    <div class="info-value" style="font-size: 18px; margin-top: 5px;">本周六</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">培训形式</div>
+                    <div class="info-value">南京线下</div>
+                    <div class="info-value" style="font-size: 18px; margin-top: 5px;">小班教学</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">招生名额</div>
+                    <div class="info-value">仅剩10人</div>
+                    <div class="info-value" style="font-size: 18px; margin-top: 5px;">手慢无</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="price-box">
+            <div class="price-label">早鸟价 · 限时优惠</div>
+            <div class="price">3999<span class="price-suffix">元</span></div>
+            <div class="price-original">原价4999元</div>
+            <div style="margin-top: 15px; font-size: 16px; color: #666;">
+                💬 2人同行立省3000元
+            </div>
+        </div>
+
+        <div class="advantages">
+            <div class="adv-title">你的收获</div>
+            <div class="adv-list">
+                <div class="adv-card">
+                    <div class="adv-icon">🎬</div>
+                    <div class="adv-text">5天产出<span style="color: #FF6B35;">2个</span>可商用成品</div>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon">💼</div>
+                    <div class="adv-text">30+真实岗位<span style="color: #FF6B35;">内推</span></div>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon">🤝</div>
+                    <div class="adv-text">6大名企<span style="color: #FF6B35;">导师团</span></div>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon">💰</div>
+                    <div class="adv-text">学中接单<span style="color: #FF6B35;">边学边赚</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <a href="#" class="cta">立即报名 · 抢占名额</a>
+            <div class="info">
+                <div>📍 培训地点：南京</div>
+                <div class="contact">
+                    📱 陈老师：15380449554
+                </div>
+                <div style="margin-top: 10px;">💬 微信同号</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

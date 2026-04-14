@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI漫剧超级制作人实战营 - 海报设计</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .poster-container {
+            width: 800px;
+            background: linear-gradient(180deg, #0d1b2a 0%, #1b263b 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        /* 顶部光效 */
+        .top-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 300px;
+            background: linear-gradient(180deg,
+                rgba(255, 107, 53, 0.3) 0%,
+                rgba(255, 193, 7, 0.2) 50%,
+                transparent 100%);
+            pointer-events: none;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .logo-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b35, #ffc107);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .main-title {
+            font-size: 56px;
+            font-weight: 900;
+            color: #fff;
+            text-shadow:
+                0 0 20px rgba(255, 107, 53, 0.5),
+                0 4px 8px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        .tags {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: #fff;
+            font-size: 12px;
+        }
+
+        /* 核心信息区 */
+        .info-section {
+            padding: 30px 50px;
+            background: rgba(255, 255, 255, 0.03);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .info-item {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .info-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .info-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .info-title {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 8px;
+        }
+
+        .info-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .highlight {
+            color: #ffc107 !important;
+        }
+
+        /* 价格区 */
+        .price-section {
+            padding: 40px 50px;
+            text-align: center;
+        }
+
+        .price-container {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            border-radius: 20px;
+            padding: 30px 50px;
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.3);
+        }
+
+        .price-label {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 10px;
+        }
+
+        .price-value {
+            font-size: 64px;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            line-height: 1;
+        }
+
+        .price-sub {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.95);
+            margin-top: 5px;
+        }
+
+        .price-original {
+            text-decoration: line-through;
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-left: 10px;
+        }
+
+        /* 优势区 */
+        .advantage-section {
+            padding: 30px 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b35, #ffc107);
+            margin: 10px auto;
+        }
+
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .advantage-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        .advantage-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff6b35, #ffc107);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .advantage-text {
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .advantage-text strong {
+            color: #ffc107;
+        }
+
+        /* 底部 */
+        .footer {
+            padding: 40px 50px 30px;
+            text-align: center;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffc107 0%, #ff6b35 100%);
+            color: #0d1b2a;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 193, 7, 0.6);
+        }
+
+        .footer-info {
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-icon {
+            font-size: 16px;
+        }
+
+        /* 装饰元素 */
+        .decorative-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 193, 7, 0.05));
+        }
+
+        .circle-1 {
+            width: 200px;
+            height: 200px;
+            top: -100px;
+            right: -50px;
+        }
+
+        .circle-2 {
+            width: 150px;
+            height: 150px;
+            bottom: 100px;
+            left: -30px;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffc107;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .sparkle:nth-child(1) { top: 100px; left: 50px; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 150px; right: 100px; animation-delay: 0.5s; }
+        .sparkle:nth-child(3) { top: 250px; left: 150px; animation-delay: 1s; }
+        .sparkle:nth-child(4) { bottom: 200px; right: 200px; animation-delay: 1.5s; }
+    </style>
+</head>
+<body>
+    <div class="poster-container">
+        <div class="top-glow"></div>
+        <div class="decorative-circle circle-1"></div>
+        <div class="decorative-circle circle-2"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+
+        <div class="header">
+            <div class="logo-badge">玄武模数师学院 · 官方主办</div>
+            <div class="main-title">AI漫剧超级制作人<br><span style="color: #ffc107;">实战营</span></div>
+            <div class="subtitle">SEEDANCE2.0 · 5天速成 · 实战变现</div>
+            <div class="tags">
+                <div class="tag">🔥 立省1000元</div>
+                <div class="tag">💎 6大名企支持</div>
+                <div class="tag">🎯 就业保障</div>
+                <div class="tag">📝 学中接单</div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-icon">⏰</div>
+                    <div class="info-title">开课时间</div>
+                    <div class="info-value highlight">3月4日</div>
+                    <div class="info-value" style="font-size: 16px;">本周六</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">👥</div>
+                    <div class="info-title">招生人数</div>
+                    <div class="info-value">仅限<span class="highlight">10</span>人</div>
+                    <div class="info-value" style="font-size: 14px; color: rgba(255,255,255,0.6);">小班教学</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">🎓</div>
+                    <div class="info-title">课程形式</div>
+                    <div class="info-value">南京线下</div>
+                    <div class="info-value" style="font-size: 14px; color: rgba(255,255,255,0.6);">5v1服务</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="price-section">
+            <div class="price-container">
+                <div class="price-label">早鸟价</div>
+                <div class="price-value">3999 <span style="font-size: 24px;">元</span></div>
+                <div class="price-sub">原价4999元 | <span style="color: rgba(255,255,255,0.9);">限时优惠</span></div>
+                <div style="margin-top: 15px; font-size: 14px; opacity: 0.9;">
+                    💬 2人同行立省3000元
+                </div>
+            </div>
+        </div>
+
+        <div class="advantage-section">
+            <div class="section-title">你将收获</div>
+            <div class="advantage-grid">
+                <div class="advantage-item">
+                    <div class="advantage-icon">🎬</div>
+                    <div class="advantage-text">5天产出<span style="color: #ffc107;">2个</span>可商用成品</div>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">💼</div>
+                    <div class="advantage-text">30+真实岗位<span style="color: #ffc107;">内推</span></div>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">🤝</div>
+                    <div class="advantage-text">6大名企<span style="color: #ffc107;">导师团</span></div>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">💰</div>
+                    <div class="advantage-text">学中接单<span style="color: #ffc107;">边学边赚</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <a href="#" class="cta-button">立即报名 · 抢占名额</a>
+            <div class="footer-info">
+                <div>📍 培训地点：南京</div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <span>陈老师：15380449554</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">💬</span>
+                        <span>微信同号</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 添加鼠标移动效果
+        document.addEventListener('mousemove', (e) => {
+            const poster = document.querySelector('.poster-container');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            poster.style.transform = `perspective(1000px) rotateY(${(x - 0.5) * 5}deg) rotateX(${(0.5 - y) * 5}deg)`;
+        });
+    </script>
+</body>
+</html>

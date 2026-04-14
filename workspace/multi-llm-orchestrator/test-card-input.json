@@ -1,0 +1,70 @@
+{
+  "round": 1,
+  "question_summary": "5年产品经理想离职创业做AI工具，求低风险副业起步方案",
+  "participants": [
+    {
+      "agent_id": "market",
+      "role": "领域专家",
+      "model": "zai/glm-4.7-flash",
+      "status": "completed",
+      "latency_ms": 2300
+    },
+    {
+      "agent_id": "planner",
+      "role": "系统规划者",
+      "model": "kimi-for-coding",
+      "status": "completed",
+      "latency_ms": 5100
+    },
+    {
+      "agent_id": "risk",
+      "role": "批判评估者",
+      "model": "kimi-for-coding",
+      "status": "completed",
+      "latency_ms": 5700
+    }
+  ],
+  "responses": [
+    {
+      "agent_id": "market",
+      "role": "领域专家",
+      "content": "核心方向：垂直细分场景的AI效率工具，避开红海通用赛道。启动方式：副业→验证PMF→全职。3个月里程碑：小步快跑，数据说话，快速迭代。最大风险：过度设计、忽视PMF验证、低估运营成本、忽视用户反馈。"
+    },
+    {
+      "agent_id": "planner",
+      "role": "系统规划者",
+      "content": "核心方向：AI+产品经理工作流提效，做提示词模板/自动化工作流/小课。启动方式：内容→模板→咨询→工具。3个月里程碑：月1冷启动内容，月2推出付费产品（39-99元），月3建立付费用户群并复盘决定是否辞职。最大风险：过早全职化、平台依赖、学习陷阱、产品同质化。"
+    },
+    {
+      "agent_id": "risk",
+      "role": "批判评估者",
+      "content": "核心方向：选一个你每天工作中真实遭遇、同行也频繁抱怨的细分场景，用现有AI API做工具封装而非技术创新。启动方式：副业跑通现金流，绝不辞职。3个月里程碑：月1痛点审计+报价测试付费意愿，月2-3羞耻级MVP+冷启动收费，验证付费转化率≥20%。最大风险：竞业与知识产权地雷、API成本与政策合规、时间黑洞与职业信誉损耗、用户期望管理失控、私域流量枯竭后的获客绝境。"
+    }
+  ],
+  "consensus_points": [
+    "副业先行，不要裸辞，必须先验证收入闭环",
+    "聚焦垂直细分场景，避开通用AI红海",
+    "用MVP/内容在3个月内获取真实反馈",
+    "警惕过度设计，重商业闭环验证、轻技术开发"
+  ],
+  "divergences": [
+    {
+      "dimension": "推荐方向",
+      "agents": [
+        {"agent_id": "market", "role": "领域专家", "stance": "教育行业内容创作工具"},
+        {"agent_id": "planner", "role": "系统规划者", "stance": "PM工作流提效工具包"},
+        {"agent_id": "risk", "role": "批判评估者", "stance": "亲历的B端刚性痛点（先做报价测试）"}
+      ],
+      "recommendation": "待用户反馈后收敛"
+    },
+    {
+      "dimension": "验证方式",
+      "agents": [
+        {"agent_id": "market", "role": "领域专家", "stance": "小步快跑，数据驱动迭代"},
+        {"agent_id": "planner", "role": "系统规划者", "stance": "内容引流→低价模板→高客单价咨询"},
+        {"agent_id": "risk", "role": "批判评估者", "stance": "直接报价测试付费意愿，用羞耻级MVP强制收费验证"}
+      ],
+      "recommendation": "可融合：内容获客+报价测试并行"
+    }
+  ]
+}

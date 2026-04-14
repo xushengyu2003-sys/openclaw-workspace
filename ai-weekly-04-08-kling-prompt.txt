@@ -1,0 +1,49 @@
+【Kling AI 视频生成Prompt】
+项目：AI Weekly 新闻速递 (2026.04.01-04.08)
+时长：20秒
+分辨率：1920x1080 (16:9)
+
+═══════════════════════════════════════════════════════════════
+
+完整英文Prompt:
+
+Create a 20-second AI news digest video with dark tech aesthetic.
+
+Background: Deep blue-black gradient (#0A0A0F) with subtle glowing cyan particles floating, futuristic motion graphics style, clean and professional.
+
+0-2s: Title card "AI Weekly 04.01-04.08" springs in from top with elastic animation, glowing cyan outline (#00D4FF), white text, modern sans-serif font.
+
+2-5s: News item 1 - 🚗 car icon scales up from right with bounce effect (0.5s), "小鹏X-World世界模型发布" text slides in from left, "自研视频生成模型助力自动驾驶" fades in from bottom, "小鹏汽车 · 04.01" small text appears, timeline node lights up cyan (#00D4FF).
+
+5-8s: News item 2 - 🤖 robot icon scales up from right, "OpenClaw多Agent协同工作流" slides in from left, "7机器人并行，飞书深度集成" fades in, "OpenClaw社区 · 04.02" appears, timeline node glows cyan.
+
+8-11s: News item 3 - 🧠 brain icon scales up, "GPT-5.2多模态升级" slides in, "延迟降40%，API性能大幅提升" fades in, "OpenAI · 04.03" appears, timeline node lights up.
+
+11-14s: News item 4 - 🦾 humanoid robot icon scales up, "人形机器人IRON量产加速" slides in, "70%技术源自汽车，镜像步态突破" fades in, "小鹏汽车 · 04.05" appears, timeline node glows.
+
+14-17s: News item 5 - 💻 computer icon scales up, "AI编程首超50%市场份额" slides in, "开发者效率提升35%" fades in, "GitHub报告 · 04.06" appears, timeline node lights up.
+
+17-20s: End card "关注获取更多 / Follow for More AI News" with breathing pulse animation, glowing cyan text on dark background, scale 1.0 to 1.05 loop.
+
+Style: Minimalist tech, fast-paced information display, high density, cyan (#00D4FF) accents on dark background (#0A0A0F), motion graphics style, 4K quality.
+
+Camera: Static shots with smooth text and icon animations, vertical cyan timeline connecting all news items on the left side.
+
+Lighting: Subtle ambient glow from timeline nodes, cyan rim light on text elements, dark atmospheric background.
+
+═══════════════════════════════════════════════════════════════
+
+执行命令:
+
+powershell -ExecutionPolicy Bypass -File "skills/kling-video/scripts/generate.ps1" -Mode text -Input1 "[上方完整Prompt]" -Duration 20 -AspectRatio "16:9"
+
+═══════════════════════════════════════════════════════════════
+
+备选简化Prompt (如果完整版太长):
+
+Dark tech news video, 20 seconds, deep blue-black background #0A0A0F with cyan particles. 
+Title "AI Weekly 04.01-04.08" springs in 0-2s.
+5 news items (each 3s): icons scale from right, text slides from left, timeline lights up.
+Cyan accent #00D4FF, motion graphics style, high information density.
+
+═══════════════════════════════════════════════════════════════

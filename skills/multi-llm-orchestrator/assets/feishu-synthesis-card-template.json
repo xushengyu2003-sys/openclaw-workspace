@@ -1,0 +1,132 @@
+{
+  "config": {
+    "wide_screen_mode": true
+  },
+  "elements": [
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**🧠 多模型协作 - 第{{round}}轮聚合结果**\n\n<font color='grey'>{{participant_count}}位专家已给出初稿，以下是共识与分歧分析</font>"
+      }
+    },
+    {
+      "tag": "hr"
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**✅ 共识点（{{consensus_count}}/{{participant_count}} 一致认同）**"
+      }
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "{{consensus_content}}"
+      }
+    },
+    {
+      "tag": "hr"
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**⚡ 分歧点（需要你的反馈来收敛）**"
+      }
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "{{divergence_content}}"
+      }
+    },
+    {
+      "tag": "hr"
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**📊 专家对比矩阵**"
+      }
+    },
+    {
+      "tag": "table",
+      "cells": "{{comparison_table_cells}}",
+      "header_style": {
+        "text_align": "center",
+        "bold": true,
+        "background_style": "grey",
+        "text_size": "normal"
+      },
+      "row_style": {
+        "text_align": "left",
+        "text_size": "normal"
+      }
+    },
+    {
+      "tag": "hr"
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**💬 下一步：请给出你的反馈**\n\n告诉我你的偏好或补充约束，我将据此启动第二轮优化："
+      }
+    },
+    {
+      "tag": "action",
+      "actions": [
+        {
+          "tag": "button",
+          "text": {
+            "tag": "plain_text",
+            "content": "🎯 更聚焦某个方向"
+          },
+          "type": "primary",
+          "value": {
+            "action": "feedback_focus"
+          }
+        },
+        {
+          "tag": "button",
+          "text": {
+            "tag": "plain_text",
+            "content": "⚠️ 增加风险分析"
+          },
+          "type": "default",
+          "value": {
+            "action": "feedback_risk"
+          }
+        },
+        {
+          "tag": "button",
+          "text": {
+            "tag": "plain_text",
+            "content": "💰 补充预算约束"
+          },
+          "type": "default",
+          "value": {
+            "action": "feedback_budget"
+          }
+        },
+        {
+          "tag": "button",
+          "text": {
+            "tag": "plain_text",
+            "content": "🚀 直接生成总方案"
+          },
+          "type": "primary",
+          "value": {
+            "action": "proceed_final"
+          }
+        }
+      ],
+      "layout": "bisected"
+    }
+  ]
+}

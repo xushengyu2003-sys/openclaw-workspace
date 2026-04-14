@@ -1,0 +1,33 @@
+{
+  "plugins": {
+    "slots": {
+      "memory": "memos-lite"
+    },
+    "entries": {
+      "memos-lite": {
+        "config": {
+          "embedding": {
+            "provider": "openai_compatible",
+            "model": "bge-m3",
+            "endpoint": "https://api.z.ai/api/paas/v4",
+            "apiKey": "sk-api-b2039BHM22u4jR4OHFi0Ar5SV72ubU1mlpIOf4uBX8s2DCUWj2QdAjLCfvsPHT5CvXNaI1YLnowS_35t5C3-RSkcbXxI6rcEyd5dnGYMXEOyj4_M_pS9YzM"
+          },
+          "summarizer": {
+            "provider": "openai_compatible",
+            "model": "glm-4.7-flash",
+            "endpoint": "https://api.z.ai/api/paas/v4",
+            "apiKey": "sk-api-b2039BHM22u4jR4OHFi0Ar5SV72ubU1mlpIOf4uBX8s2DCUWj2QdAjLCfvsPHT5CvXNaI1YLnowS_35t5C3-RSkcbXxI6rcEyd5dnGYMXEOyj4_M_pS9YzM"
+          },
+          "skillEvolution": {
+            "summarizer": {
+              "provider": "openai_compatible",
+              "model": "glm-4.7-flash",
+              "endpoint": "https://api.z.ai/api/paas/v4",
+              "apiKey": "sk-api-b2039BHM22u4jR4OHFi0Ar5SV72ubU1mlpIOf4uBX8s2DCUWj2QdAjLCfvsPHT5CvXNaI1YLnowS_35t5C3-RSkcbXxI6rcEyd5dnGYMXEOyj4_M_pS9YzM"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+# OpenClaw 多 Agents 协同系统
+# 主控配置文件 - 7 Agents 版本
+# 基于文章: OpenClaw + Qwen + 飞书搭建多 Agents 协同工作
+
+system:
+  name: Multi-Agent Collaboration System
+  version: 2.0
+  description: 7 Agents协同工作，实现"一人一公司"
+  based_on: https://mp.weixin.qq.com/s/AN7QChG5EECueOKnFeLQgg
+
+# 7个Agent配置
+agents:
+  # 1. 总指挥 - 统筹全局
+  - id: main
+    name: 总指挥
+    emoji: 👑
+    role: 项目总负责人
+    responsible_for: 统筹全局、任务分发、进度监控、最终整合
+  
+  # 2. 项目规划专家 - 任务拆解
+  - id: planner
+    name: 项目规划专家
+    emoji: 📋
+    role: 任务拆解与规划
+    responsible_for: 复杂任务拆解、时间规划、资源分配
+  
+  # 3. 信息调研专家 - 数据收集
+  - id: researcher
+    name: 信息调研专家
+    emoji: 🔍
+    role: 信息搜集与调研
+    responsible_for: 信息搜集、数据分析、资料整理、竞品调研
+  
+  # 4. 自媒体运营主管 - 内容把控
+  - id: operations
+    name: 自媒体运营主管
+    emoji: 📢
+    role: 内容运营与审核
+    responsible_for: 选题审核、内容方向、质量把控、发布策略
+  
+  # 5. 内容创作专家 - 文案撰写
+  - id: writer
+    name: 内容创作专家
+    emoji: ✍️
+    role: 文案撰写与创作
+    responsible_for: 文案撰写、内容创作、编辑润色
+  
+  # 6. 视觉设计专家 - 设计制作
+  - id: designer
+    name: 视觉设计专家
+    emoji: 🎨
+    role: 视觉设计与创意
+    responsible_for: 视觉设计、配图制作、封面设计
+  
+  # 7. 技术实现专家 - 技术开发
+  - id: coder
+    name: 技术实现专家
+    emoji: 💻
+    role: 软件开发与技术
+    responsible_for: 代码开发、技术审核、工具实现
+
+# 协作规则
+collaboration_rules:
+  # 单Agent调用
+  - trigger: "@[agent_id]"
+    action: route_to_agent
+  
+  # 项目启动
+  - trigger: "启动项目|统筹|协调"
+    action: delegate_to_main
+  
+  # 默认智能分配
+  - trigger: "default"
+    action: intelligent_routing
+
+# 标准协作流程
+standard_workflows:
+  content_creation:
+    name: 内容创作项目流程
+    description: 公众号文章、内容创作的标准流程
+    steps:
+      - main: 接收用户需求并分析
+      - planner: 任务拆解和时间规划
+      - researcher: 收集行业资料和热点信息
+      - operations: 分析数据，确定选题和内容方向
+      - writer: 撰写文案初稿
+      - operations: 审核文案内容
+      - designer: 设计配图和封面
+      - operations: 审核设计成果
+      - coder: 技术内容审核（如涉及）
+      - main: 最终整合并交付
+  
+  development:
+    name: 技术开发项目流程
+    description: 工具开发、功能实现的标准流程
+    steps:
+      - main: 接收需求
+      - planner: 技术任务拆解
+      - researcher: 技术调研和方案研究
+      - coder: 核心功能开发
+      - designer: UI/UX设计（如涉及界面）
+      - coder: 代码测试和优化
+      - main: 验收并交付
+  
+  research:
+    name: 调研分析项目流程
+    description: 行业调研、市场分析的标准流程
+    steps:
+      - main: 明确调研目标
+      - researcher: 多维度信息收集
+      - researcher: 数据整理和分析
+      - writer: 撰写调研报告
+      - main: 审核并交付
+
+# 任务路由规则
+task_routing:
+  project_planning: planner
+  research: researcher
+  information_gathering: researcher
+  content_creation: writer
+  copywriting: writer
+  visual_design: designer
+  image_generation: designer
+  coding: coder
+  development: coder
+  technical_review: coder
+  operations_review: operations
+  topic_selection: operations
+  content_audit: operations
+  final_integration: main
+
+# 内部通信协议
+communication_protocol:
+  message_format:
+    taskId: "唯一任务ID"
+    taskType: "任务类型"
+    content: "任务内容"
+    priority: "优先级(High/Medium/Low)"
+    deadline: "截止时间"
+    sender: "发送方ID"
+    receiver: "接收方ID"
+  
+  status_feedback:
+    - "🔧 进行中: 任务正在处理中，请稍候"
+    - "✅ 已完成: 任务已完成并提交结果"
+    - "⚠️ 遇到问题: 需要协助或资源支持"
+    - "⏳ 等待资源: 资源申请中"

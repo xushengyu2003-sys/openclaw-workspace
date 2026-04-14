@@ -1,0 +1,83 @@
+{
+  "project": "AI Weekly News 2026-04-08",
+  "resolution": "1920x1080",
+  "fps": 30,
+  "duration": "20s",
+  "news_items": [
+    {
+      "id": 1,
+      "title": "小鹏X-World世界模型发布",
+      "subtitle": "自研视频生成模型助力自动驾驶",
+      "source": "小鹏汽车",
+      "date": "04.01",
+      "icon": "🚗",
+      "keywords": ["世界模型", "自动驾驶"],
+      "duration": "3s"
+    },
+    {
+      "id": 2,
+      "title": "OpenClaw多Agent协同工作流",
+      "subtitle": "7机器人并行，飞书深度集成",
+      "source": "OpenClaw社区",
+      "date": "04.02",
+      "icon": "🤖",
+      "keywords": ["多Agent", "协同"],
+      "duration": "3s"
+    },
+    {
+      "id": 3,
+      "title": "GPT-5.2多模态升级",
+      "subtitle": "延迟降40%，API性能大幅提升",
+      "source": "OpenAI",
+      "date": "04.03",
+      "icon": "🧠",
+      "keywords": ["GPT-5.2", "多模态"],
+      "duration": "3s"
+    },
+    {
+      "id": 4,
+      "title": "人形机器人IRON量产加速",
+      "subtitle": "70%技术源自汽车，镜像步态突破",
+      "source": "小鹏汽车",
+      "date": "04.05",
+      "icon": "🤖",
+      "keywords": ["IRON", "量产"],
+      "duration": "3s"
+    },
+    {
+      "id": 5,
+      "title": "AI编程首超50%市场份额",
+      "subtitle": "开发者效率提升35%",
+      "source": "GitHub报告",
+      "date": "04.06",
+      "icon": "💻",
+      "keywords": ["AI编程", "50%"],
+      "duration": "3s"
+    }
+  ],
+  "scenes": {
+    "intro": {
+      "duration": "2s",
+      "elements": ["AI Weekly标题", "日期范围"],
+      "animation": "spring弹入"
+    },
+    "news_sequence": {
+      "duration": "15s",
+      "transition": "时间线节点亮起",
+      "style": "竖向时间线串联"
+    },
+    "outro": {
+      "duration": "2s",
+      "elements": ["关注获取更多", "呼吸动画"]
+    }
+  },
+  "style": {
+    "background": "#0A0A0F",
+    "title_color": "#FFFFFF",
+    "highlight_color": "#00D4FF",
+    "source_color": "#888888",
+    "timeline_color": "#00D4FF",
+    "node_inactive": "#333333",
+    "node_active": "#00D4FF"
+  }
+}

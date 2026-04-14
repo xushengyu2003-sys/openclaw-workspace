@@ -1,0 +1,223 @@
+{
+  "config": {
+    "wide_screen_mode": true
+  },
+  "elements": [
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**🧠 多模型协作 - 第1轮聚合结果**\n\n<font color='grey'>3位专家已给出初稿，以下是共识与分歧分析</font>"
+      }
+    },
+    {
+      "tag": "hr"
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**✅ 共识点（4/3 一致认同）**"
+      }
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "• 当前不是'大手笔抄底'的合适时机，需保持谨慎\n• 霍尔木兹海峡封锁属于极端尾部风险，一旦兑现冲击巨大\n• 若布局应采用分批策略而非一次性重仓\n• 需设置明确的止损/纪律，保留后手资金"
+      }
+    },
+    {
+      "tag": "hr"
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**⚡ 分歧点（需要你的反馈来收敛）**"
+      }
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**1. 仓位建议**\n- 🔧 系统规划者：可战术性建仓，总仓位60%，分3批\n- 🎓 领域专家：等待3-5日观察期，第5-7日确定持仓\n- ⚠️ 批判评估者：强烈反对抄底，应观望+对冲，或至少分5批+7%硬止损\n\n**2. 股票推荐**\n- 🔧 系统规划者：推荐7只具体股票（中海油服、腾讯、茅台等）\n- 🎓 领域专家：给出A股/H股各前五名具体推荐\n- ⚠️ 批判评估者：明确拒绝给出具体股票名单，认为AI数据有局限性\n\n**3. 时间窗口**\n- 🔧 系统规划者：15-30天验证期，分批建仓\n- 🎓 领域专家：3-5日观察期，第5-7日确定持仓\n- ⚠️ 批判评估者：降级声明或保险费率回落前不新增敞口（时间不确定）\n"
+      }
+    },
+    {
+      "tag": "hr"
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**📊 专家对比矩阵**"
+      }
+    },
+    {
+      "tag": "table",
+      "cells": [
+        [
+          {
+            "tag": "text",
+            "text": "维度"
+          },
+          {
+            "tag": "text",
+            "text": "🔧 系统规划者"
+          },
+          {
+            "tag": "text",
+            "text": "🎓 领域专家"
+          },
+          {
+            "tag": "text",
+            "text": "⚠️ 批判评估者"
+          }
+        ],
+        [
+          {
+            "tag": "text",
+            "text": "核心方向"
+          },
+          {
+            "tag": "text",
+            "text": "不建议大手笔抄底，建议战术性…"
+          },
+          {
+            "tag": "text",
+            "text": "抄底时机尚未成熟，当前风险溢…"
+          },
+          {
+            "tag": "text",
+            "text": "强烈反对大手笔抄底，taco…"
+          }
+        ],
+        [
+          {
+            "tag": "text",
+            "text": "启动方式"
+          },
+          {
+            "tag": "text",
+            "text": "等待15-30天验证期，用三…"
+          },
+          {
+            "tag": "text",
+            "text": "冲突消息后3-5个交易日进入…"
+          },
+          {
+            "tag": "text",
+            "text": "观望为主，若持仓已重优先做风…"
+          }
+        ],
+        [
+          {
+            "tag": "text",
+            "text": "3个月里程碑"
+          },
+          {
+            "tag": "text",
+            "text": "第一批VIX>30或A股单日…"
+          },
+          {
+            "tag": "text",
+            "text": "防御型50%消费ETF+弹性…"
+          },
+          {
+            "tag": "text",
+            "text": "美伊发表降级声明或航运保险费…"
+          }
+        ],
+        [
+          {
+            "tag": "text",
+            "text": "最大风险"
+          },
+          {
+            "tag": "text",
+            "text": "霍尔木兹海峡实际封锁（油价冲…"
+          },
+          {
+            "tag": "text",
+            "text": "政策超预期波动、地缘长期化、…"
+          },
+          {
+            "tag": "text",
+            "text": "油价跳升（48小时内冲击12…"
+          }
+        ]
+      ],
+      "header_style": {
+        "text_align": "center",
+        "bold": true,
+        "background_style": "grey",
+        "text_size": "normal"
+      },
+      "row_style": {
+        "text_align": "left",
+        "text_size": "normal"
+      }
+    },
+    {
+      "tag": "hr"
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**💬 下一步：请给出你的反馈**\n\n告诉我你的偏好或补充约束，我将据此启动第二轮优化："
+      }
+    },
+    {
+      "tag": "action",
+      "actions": [
+        {
+          "tag": "button",
+          "text": {
+            "tag": "plain_text",
+            "content": "🎯 更聚焦某个方向"
+          },
+          "type": "primary",
+          "value": {
+            "action": "feedback_focus"
+          }
+        },
+        {
+          "tag": "button",
+          "text": {
+            "tag": "plain_text",
+            "content": "⚠️ 增加风险分析"
+          },
+          "type": "default",
+          "value": {
+            "action": "feedback_risk"
+          }
+        },
+        {
+          "tag": "button",
+          "text": {
+            "tag": "plain_text",
+            "content": "💰 补充预算约束"
+          },
+          "type": "default",
+          "value": {
+            "action": "feedback_budget"
+          }
+        },
+        {
+          "tag": "button",
+          "text": {
+            "tag": "plain_text",
+            "content": "🚀 直接生成总方案"
+          },
+          "type": "primary",
+          "value": {
+            "action": "proceed_final"
+          }
+        }
+      ],
+      "layout": "bisected"
+    }
+  ]
+}

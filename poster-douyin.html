@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抖音海报 - 玄武模数师学院</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .poster {
+            width: 828px;
+            height: 1476px;
+            background: linear-gradient(180deg, #1a0a2e 0%, #2d1b4e 30%, #4a2c6a 60%, #ff6b35 100%);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+        }
+
+        /* 顶部渐变 */
+        .top-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 600px;
+            background: linear-gradient(180deg,
+                rgba(255, 107, 53, 0.6) 0%,
+                rgba(255, 193, 7, 0.4) 50%,
+                transparent 100%);
+        }
+
+        /* 光点装饰 */
+        .glow-point {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffc107;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #ffc107, 0 0 40px #ff6b35;
+        }
+
+        .glow-1 { top: 100px; left: 150px; }
+        .glow-2 { top: 150px; right: 100px; }
+        .glow-3 { top: 250px; left: 300px; }
+        .glow-4 { top: 350px; right: 200px; }
+
+        /* 标签 */
+        .tag-line {
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #ff6b35, #ffc107);
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* 主标题 */
+        .main-title {
+            position: absolute;
+            top: 250px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+
+        .title {
+            font-size: 95px;
+            font-weight: 900;
+            color: #fff;
+            text-shadow:
+                0 0 40px rgba(255, 107, 53, 0.8),
+                0 10px 30px rgba(0, 0, 0, 0.4);
+            line-height: 1.1;
+        }
+
+        .highlight {
+            background: linear-gradient(90deg, #ffc107, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sub-title {
+            font-size: 32px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 15px;
+            letter-spacing: 5px;
+        }
+
+        /* 限时标签 */
+        .limited-tag {
+            position: absolute;
+            top: 420px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .limit-box {
+            background: rgba(255, 0, 0, 0.3);
+            border: 3px solid #ff4444;
+            padding: 15px 40px;
+            border-radius: 20px;
+        }
+
+        .limit-text {
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .blink {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* 价格 */
+        .price-section {
+            position: absolute;
+            top: 500px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+
+        .price-container {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            border: 3px solid #ffc107;
+            padding: 30px 60px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .price-label {
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 100px;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .price-suffix {
+            font-size: 35px;
+            vertical-align: super;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            font-size: 30px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-left: 15px;
+        }
+
+        /* 时间 */
+        .time-card {
+            position: absolute;
+            top: 700px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 107, 53, 0.2);
+            border: 3px solid #ff6b35;
+            padding: 30px 50px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .time-title {
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+        }
+
+        .time {
+            font-size: 55px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .time-date {
+            font-size: 28px;
+            color: #ffc107;
+            margin-top: 10px;
+        }
+
+        /* 优势列表 */
+        .adv-section {
+            position: absolute;
+            top: 850px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+        }
+
+        .section-head {
+            font-size: 35px;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .section-head::after {
+            content: '✦';
+            display: block;
+            color: #ffc107;
+            font-size: 40px;
+            margin-top: 5px;
+        }
+
+        .adv-item {
+            display: flex;
+            align-items: center;
+            padding: 20px 25px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid #ffc107;
+        }
+
+        .adv-num {
+            font-size: 40px;
+            font-weight: 900;
+            color: #ffc107;
+            margin-right: 20px;
+            min-width: 50px;
+        }
+
+        .adv-content {
+            color: #fff;
+            font-size: 26px;
+        }
+
+        .adv-content strong {
+            color: #ffc107;
+        }
+
+        /* 底部 */
+        .footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 50px 60px 30px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.9));
+        }
+
+        .cta {
+            display: block;
+            background: linear-gradient(90deg, #ffc107, #ff6b35);
+            color: #0a0a0a;
+            text-align: center;
+            padding: 35px 0;
+            border-radius: 50px;
+            font-size: 40px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 15px 45px rgba(255, 193, 7, 0.5);
+            margin-bottom: 35px;
+            letter-spacing: 2px;
+        }
+
+        .info {
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            font-size: 26px;
+        }
+
+        .contact {
+            margin-top: 20px;
+            color: #fff;
+            font-size: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* 流量提示 */
+        .traffic-hint {
+            position: absolute;
+            top: 1200px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 107, 53, 0.3);
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 22px;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <div class="top-gradient"></div>
+
+        <div class="glow-point glow-1"></div>
+        <div class="glow-point glow-2"></div>
+        <div class="glow-point glow-3"></div>
+        <div class="glow-point glow-4"></div>
+
+        <div class="tag-line">玄武模数师学院 · SEEDANCE2.0</div>
+
+        <div class="main-title">
+            <div class="title">AI漫剧超级制作人<br><span class="highlight">实战营</span></div>
+            <div class="sub-title">5天速成 · 实战变现</div>
+        </div>
+
+        <div class="limited-tag">
+            <div class="limit-box">
+                <div class="limit-text blink">🔥 仅剩<span style="color: #ff4444;">10</span>个名额</div>
+            </div>
+        </div>
+
+        <div class="price-section">
+            <div class="price-container">
+                <div class="price-label">早鸟价立省1000元</div>
+                <div class="price">3999<span class="price-suffix">元</span></div>
+                <div class="original-price">原价4999元</div>
+            </div>
+        </div>
+
+        <div class="time-card">
+            <div class="time-title">⏰ 开课时间</div>
+            <div class="time">3月4日</div>
+            <div class="time-date">本周六 · 南京</div>
+        </div>
+
+        <div class="adv-section">
+            <div class="section-head">你的收获</div>
+
+            <div class="adv-item">
+                <div class="adv-num">01</div>
+                <div class="adv-content">5天产出<span style="color: #ffc107;">2个</span>可商用成品</div>
+            </div>
+
+            <div class="adv-item">
+                <div class="adv-num">02</div>
+                <div class="adv-content">30+真实岗位<span style="color: #ffc107;">内推</span></div>
+            </div>
+
+            <div class="adv-item">
+                <div class="adv-num">03</div>
+                <div class="adv-content">6大名企<span style="color: #ffc107;">导师团</span></div>
+            </div>
+
+            <div class="adv-item">
+                <div class="adv-num">04</div>
+                <div class="adv-content">学中接单<span style="color: #ffc107;">边学边赚</span></div>
+            </div>
+        </div>
+
+        <div class="traffic-hint">
+            💬 2人同行立省3000元
+        </div>
+
+        <div class="footer">
+            <a href="#" class="cta">立即报名 · 抢占名额</a>
+            <div class="info">
+                <div>📍 培训地点：南京玄武区</div>
+                <div class="contact">
+                    📱 陈老师：15380449554
+                </div>
+                <div style="margin-top: 12px; font-size: 24px;">💬 微信同号</div>
+            </div>
+        </div>
+
+        <!-- 二维码 -->
+        <div style="position: absolute; bottom: 150px; right: 60px;">
+            <div style="width: 150px; height: 150px; background: white; padding: 10px; border-radius: 15px;">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130' viewBox='0 0 100 100'%3E%3Crect x='0' y='0' width='100' height='100' fill='%23ffffff'/%3E%3Crect x='10' y='10' width='20' height='20' fill='%232d1b4e'/%3E%3Crect x='70' y='10' width='20' height='20' fill='%232d1b4e'/%3E%3Crect x='10' y='70' width='20' height='20' fill='%232d1b4e'/%3E%3Crect x='40' y='10' width='10' height='10' fill='%232d1b4e'/%3E%3Crect x='60' y='10' width='10' height='10' fill='%232d1b4e'/%3E%3Crect x='80' y='40' width='10' height='10' fill='%232d1b4e'/%3E%3Crect x='30' y='40' width='10' height='10' fill='%232d1b4e'/%3E%3Crect x='50' y='60' width='10' height='10' fill='%232d1b4e'/%3E%3Crect x='20' y='80' width='10' height='10' fill='%232d1b4e'/%3E%3Crect x='50' y='30' width='10' height='10' fill='%232d1b4e'/%3E%3Crect x='80' y='80' width='10' height='10' fill='%232d1b4e'/%3E%3Crect x='50' y='50' width='10' height='10' fill='%232d1b4e'/%3E%3Crect x='30' y='70' width='10' height='10' fill='%232d1b4e'/%3E%3Crect x='70' y='50' width='10' height='10' fill='%232d1b4e'/%3E%3Crect x='40' y='20' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='60' y='20' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='20' y='40' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='80' y='40' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='40' y='60' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='60' y='60' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='20' y='80' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='80' y='80' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='30' y='10' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='70' y='10' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='10' y='30' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='10' y='50' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='10' y='70' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='10' y='90' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='30' y='10' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='50' y='10' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='70' y='10' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='90' y='10' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='10' y='30' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='30' y='30' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='50' y='30' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='70' y='30' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='90' y='30' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='10' y='50' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='30' y='50' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='50' y='50' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='70' y='50' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='90' y='50' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='10' y='70' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='30' y='70' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='50' y='70' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='70' y='70' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='90' y='70' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='10' y='90' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='30' y='90' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='50' y='90' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='70' y='90' width='5' height='5' fill='%232d1b4e'/%3E%3Crect x='90' y='90' width='5' height='5' fill='%232d1b4e'/%3E%3C/svg%3E" alt="扫码报名" style="width: 100%; height: 100%;">
+            </div>
+        </div>
+    </div>
+</body>
+</html>

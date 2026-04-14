@@ -1,0 +1,223 @@
+{
+  "config": {
+    "wide_screen_mode": true
+  },
+  "elements": [
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**🧠 多模型协作 - 第1轮聚合结果**\n\n<font color='grey'>3位专家已给出初稿，以下是共识与分歧分析</font>"
+      }
+    },
+    {
+      "tag": "hr"
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**✅ 共识点（4/3 一致认同）**"
+      }
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "• 副业先行，不要裸辞，必须先验证收入闭环\n• 聚焦垂直细分场景，避开通用AI红海\n• 用MVP/内容在3个月内获取真实反馈\n• 警惕过度设计，重商业闭环验证、轻技术开发"
+      }
+    },
+    {
+      "tag": "hr"
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**⚡ 分歧点（需要你的反馈来收敛）**"
+      }
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**1. 推荐方向**\n- 🎓 领域专家：教育行业内容创作工具\n- 🔧 系统规划者：PM工作流提效工具包\n- ⚠️ 批判评估者：亲历的B端刚性痛点（先做报价测试）\n\n**2. 验证方式**\n- 🎓 领域专家：小步快跑，数据驱动迭代\n- 🔧 系统规划者：内容引流→低价模板→高客单价咨询\n- ⚠️ 批判评估者：直接报价测试付费意愿，用羞耻级MVP强制收费验证\n"
+      }
+    },
+    {
+      "tag": "hr"
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**📊 专家对比矩阵**"
+      }
+    },
+    {
+      "tag": "table",
+      "cells": [
+        [
+          {
+            "tag": "text",
+            "text": "维度"
+          },
+          {
+            "tag": "text",
+            "text": "🎓 领域专家"
+          },
+          {
+            "tag": "text",
+            "text": "🔧 系统规划者"
+          },
+          {
+            "tag": "text",
+            "text": "⚠️ 批判评估者"
+          }
+        ],
+        [
+          {
+            "tag": "text",
+            "text": "核心方向"
+          },
+          {
+            "tag": "text",
+            "text": "垂直细分场景的AI效率工具，…"
+          },
+          {
+            "tag": "text",
+            "text": "AI+产品经理工作流提效，做…"
+          },
+          {
+            "tag": "text",
+            "text": "选一个你每天工作中真实遭遇、…"
+          }
+        ],
+        [
+          {
+            "tag": "text",
+            "text": "启动方式"
+          },
+          {
+            "tag": "text",
+            "text": "副业→验证PMF→全职。3个…"
+          },
+          {
+            "tag": "text",
+            "text": "内容→模板→咨询→工具。3个…"
+          },
+          {
+            "tag": "text",
+            "text": "副业跑通现金流，绝不辞职。3…"
+          }
+        ],
+        [
+          {
+            "tag": "text",
+            "text": "3个月里程碑"
+          },
+          {
+            "tag": "text",
+            "text": "小步快跑，数据说话，快速迭代…"
+          },
+          {
+            "tag": "text",
+            "text": "月1冷启动内容，月2推出付费…"
+          },
+          {
+            "tag": "text",
+            "text": "月1痛点审计+报价测试付费意…"
+          }
+        ],
+        [
+          {
+            "tag": "text",
+            "text": "最大风险"
+          },
+          {
+            "tag": "text",
+            "text": "过度设计、忽视PMF验证、低…"
+          },
+          {
+            "tag": "text",
+            "text": "过早全职化、平台依赖、学习陷…"
+          },
+          {
+            "tag": "text",
+            "text": "竞业与知识产权地雷、API成…"
+          }
+        ]
+      ],
+      "header_style": {
+        "text_align": "center",
+        "bold": true,
+        "background_style": "grey",
+        "text_size": "normal"
+      },
+      "row_style": {
+        "text_align": "left",
+        "text_size": "normal"
+      }
+    },
+    {
+      "tag": "hr"
+    },
+    {
+      "tag": "div",
+      "text": {
+        "tag": "lark_md",
+        "content": "**💬 下一步：请给出你的反馈**\n\n告诉我你的偏好或补充约束，我将据此启动第二轮优化："
+      }
+    },
+    {
+      "tag": "action",
+      "actions": [
+        {
+          "tag": "button",
+          "text": {
+            "tag": "plain_text",
+            "content": "🎯 更聚焦某个方向"
+          },
+          "type": "primary",
+          "value": {
+            "action": "feedback_focus"
+          }
+        },
+        {
+          "tag": "button",
+          "text": {
+            "tag": "plain_text",
+            "content": "⚠️ 增加风险分析"
+          },
+          "type": "default",
+          "value": {
+            "action": "feedback_risk"
+          }
+        },
+        {
+          "tag": "button",
+          "text": {
+            "tag": "plain_text",
+            "content": "💰 补充预算约束"
+          },
+          "type": "default",
+          "value": {
+            "action": "feedback_budget"
+          }
+        },
+        {
+          "tag": "button",
+          "text": {
+            "tag": "plain_text",
+            "content": "🚀 直接生成总方案"
+          },
+          "type": "primary",
+          "value": {
+            "action": "proceed_final"
+          }
+        }
+      ],
+      "layout": "bisected"
+    }
+  ]
+}

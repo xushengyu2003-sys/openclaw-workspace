@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海报导出工具 - OpenClaw</title>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 36px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+
+        .poster-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1400px;
+            margin-bottom: 40px;
+        }
+
+        .poster-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .poster-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .poster-card.active {
+            border: 4px solid #ff6b35;
+        }
+
+        .poster-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .poster-card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .poster-card .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .poster-card .btn:hover {
+            opacity: 0.9;
+        }
+
+        .poster-card .btn.disabled {
+            background: #ccc;
+            pointer-events: none;
+        }
+
+        .poster-preview {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            max-width: 900px;
+        }
+
+        .poster-preview.active {
+            display: block;
+        }
+
+        .poster-preview .preview-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .poster-preview #poster-frame {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        .action-buttons {
+            margin-top: 30px;
+            text-align: center;
+            display: none;
+        }
+
+        .action-buttons.active {
+            display: block;
+        }
+
+        .action-buttons .btn {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .action-buttons .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.6);
+        }
+
+        .action-buttons .btn.secondary {
+            background: white;
+            color: #ff6b35;
+        }
+
+        .status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 350px;
+            display: none;
+        }
+
+        .status.active {
+            display: block;
+        }
+
+        .status h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .status p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .status.success {
+            border-left: 5px solid #4CAF50;
+        }
+
+        .status.error {
+            border-left: 5px solid #F44336;
+        }
+
+        .instructions {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 900px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .instructions h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .instructions h3 {
+            color: #ff6b35;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .instructions ul {
+            padding-left: 20px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎨 海报导出工具</h1>
+    <p class="subtitle">选择海报版本，一键导出为图片</p>
+
+    <div class="poster-selector">
+        <div class="poster-card active" data-poster="poster-design" onclick="selectPoster('poster-design', this)">
+            <h3>🖥️ 桌面版</h3>
+            <p>标准尺寸，适合电脑查看</p>
+            <span class="btn">选择</span>
+        </div>
+
+        <div class="poster-card" data-poster="poster-wechat" onclick="selectPoster('poster-wechat', this)">
+            <h3>📱 朋友圈版</h3>
+            <p>9:16比例，适合朋友圈分享</p>
+            <span class="btn">选择</span>
+        </div>
+
+        <div class="poster-card" data-poster="poster-douyin" onclick="selectPoster('poster-douyin', this)">
+            <h3>🎵 抖音版</h3>
+            <p>9:16比例，适合抖音发布</p>
+            <span class="btn">选择</span>
+        </div>
+
+        <div class="poster-card" data-poster="poster-vibrant" onclick="selectPoster('poster-vibrant', this)">
+            <h3>🌈 活力版</h3>
+            <p>彩虹渐变，年轻活力风格</p>
+            <span class="btn">选择</span>
+        </div>
+
+        <div class="poster-card" data-poster="poster-qr" onclick="selectPoster('poster-qr', this)">
+            <h3>🏷️ 二维码版</h3>
+            <p>带报名二维码</p>
+            <span class="btn">选择</span>
+        </div>
+    </div>
+
+    <div class="poster-preview" id="preview-box">
+        <div class="preview-title">海报预览</div>
+        <div id="poster-frame"></div>
+        <div class="action-buttons active" id="action-btns">
+            <a href="#" class="btn" onclick="exportPoster('png')">⬇️ 导出为 PNG</a>
+            <a href="#" class="btn secondary" onclick="exportPoster('jpeg')">⬇️ 导出为 JPEG</a>
+            <a href="#" class="btn secondary" onclick="location.reload()">🔄 重新选择</a>
+        </div>
+    </div>
+
+    <div class="status" id="status-box">
+        <h4 id="status-title"></h4>
+        <p id="status-message"></p>
+    </div>
+
+    <div class="instructions">
+        <h2>📖 使用说明</h2>
+        <h3>方式1：使用导出工具（推荐）</h3>
+        <ul>
+            <li>点击上方海报卡片选择你想要的版本</li>
+            <li>点击"导出为 PNG"或"导出为 JPEG"</li>
+            <li>图片会自动下载到你的电脑</li>
+        </ul>
+        <h3>方式2：手动截图</h3>
+        <ul>
+            <li>双击打开对应的 HTML 文件</li>
+            <li>使用截图工具（Windows: Win+Shift+S，Mac: Cmd+Shift+4）</li>
+            <li>截图保存即可使用</li>
+        </ul>
+        <h3>方式3：打印</h3>
+        <ul>
+            <li>直接用浏览器打开 HTML 文件</li>
+            <li>按 Ctrl+P 打开打印窗口</li>
+            <li>选择"另存为PDF"保存</li>
+        </ul>
+    </div>
+
+    <script>
+        let currentPoster = null;
+
+        function selectPoster(posterId, cardElement) {
+            // 更新卡片选中状态
+            document.querySelectorAll('.poster-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            cardElement.classList.add('active');
+
+            // 加载海报
+            currentPoster = posterId;
+            document.getElementById('poster-frame').innerHTML = '';
+
+            // 使用iframe加载海报（避免样式冲突）
+            const iframe = document.createElement('iframe');
+            iframe.src = posterId + '.html';
+            iframe.style.width = '100%';
+            iframe.style.height = '1000px';
+            iframe.style.border = 'none';
+            iframe.onload = function() {
+                document.getElementById('preview-box').classList.add('active');
+                document.getElementById('action-btns').classList.add('active');
+            };
+            document.getElementById('poster-frame').appendChild(iframe);
+        }
+
+        function exportPoster(format) {
+            const posterFrame = document.getElementById('poster-frame');
+            const statusBox = document.getElementById('status-box');
+            const statusTitle = document.getElementById('status-title');
+            const statusMessage = document.getElementById('status-message');
+
+            if (!posterFrame.querySelector('iframe')) {
+                showStatus('error', '错误', '请先选择海报版本');
+                return;
+            }
+
+            const iframe = posterFrame.querySelector('iframe');
+
+            showStatus('info', '正在导出', '请稍候，图片生成中...');
+
+            // 获取iframe内容
+            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+
+            html2canvas(iframeDoc.body, {
+                scale: 2, // 2倍分辨率，提高清晰度
+                useCORS: true,
+                backgroundColor: null,
+                logging: false
+            }).then(canvas => {
+                // 创建下载链接
+                const link = document.createElement('a');
+                const filename = currentPoster.replace('poster-', '') + '-' + format + '.png';
+                link.download = filename;
+                link.href = canvas.toDataURL('image/' + format, 0.9);
+                link.click();
+
+                showStatus('success', '导出成功！', '图片已自动下载');
+            }).catch(error => {
+                console.error('导出失败:', error);
+                showStatus('error', '导出失败', '请尝试手动截图');
+            });
+        }
+
+        function showStatus(type, title, message) {
+            const statusBox = document.getElementById('status-box');
+            const statusTitle = document.getElementById('status-title');
+            const statusMessage = document.getElementById('status-message');
+
+            statusBox.className = 'status ' + type;
+            statusTitle.textContent = title;
+            statusMessage.textContent = message;
+            statusBox.classList.add('active');
+
+            setTimeout(() => {
+                statusBox.classList.remove('active');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
